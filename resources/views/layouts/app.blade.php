@@ -22,24 +22,37 @@
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
 </head>
 
 <body class="font-sans antialiased">
-    <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <div class="min-h-screen bg-black-100 dark:bg-black-900">
         @include('layouts.navigation')
 
         <!-- Page Heading -->
         @isset($header)
-            <header class="bg-dark dark:bg-gray-800 shadow">
-                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                    {{ $header }}
-                </div>
-            </header>
+            <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                {{ $header }}
+            </div>
         @endisset
 
         <!-- Page Content -->
         <main>
             {{ $slot }}
+            <br>
+            <footer class="fixed bottom-0 left-0 w-full bg-gray-50 border-t border-gray-200 py-4 shadow-sm">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <p class="text-gray-600 text-sm font-medium">
+                        © {{ date('Y') }} Esquire Financing Inc.
+                    </p>
+                    <p class="text-gray-500 text-sm mt-1">
+                        Designed & Developed by
+                        <span class="font-semibold text-blue-600 hover:text-blue-700 transition">
+                            John Kenneth Martin Wagan
+                        </span>
+                    </p>
+                </div>
+            </footer>
         </main>
     </div>
 

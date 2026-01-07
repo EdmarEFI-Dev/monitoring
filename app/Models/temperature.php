@@ -1,17 +1,12 @@
 <?php
 
 namespace App\Models;
-
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;   
 
-class temperature extends Model
+class Temperature extends Model
 {
-    protected $fillable = [
-        'room_code',
-        'user_id',
-        'temperature',
-        'image',
-    ];
+     use HasFactory;
 
+    protected $fillable = ['room_code', 'temperature', 'user_id', 'image_path'];   
 }

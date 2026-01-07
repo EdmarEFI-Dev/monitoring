@@ -1,16 +1,18 @@
 <?php
 
 namespace App\Models;
-
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class backup extends Model
+class Backup extends Model
 {
+     use HasFactory;
+
     protected $fillable = [
-        'disk_code',
-        'user_id',
-        'current_size',
-        'size_after_backup',
-        'image',
-    ];
+    'user_id',
+    'drive_name',
+    'backup_by',
+    'disk_size_before',
+    'disk_size_after',
+];
 }

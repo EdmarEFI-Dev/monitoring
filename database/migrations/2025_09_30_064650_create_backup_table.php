@@ -14,10 +14,10 @@ return new class extends Migration {
         Schema::create('backups', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id');
-            $table->string('disk_code');
-            $table->double('current_size');
-            $table->double('size_after_backup');
-            $table->binary('image');
+            $table->string('drive_name');
+            $table->string('backup_by');
+            $table->string('disk_size_before');
+            $table->string('disk_size_after');
             $table->timestamps();
         });
     }

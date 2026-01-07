@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\backup;
+use App\Models\Backup;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class BackupController extends Controller
 {
@@ -15,9 +16,45 @@ class BackupController extends Controller
      */
     public function index()
     {
-        $backups = backup::get();
-        return view('backup.index', compact('backups'));
+        $backups = backup::latest()->get();
+        return view('it_backup.index', [
+        'backups' => $backups,
+        'Str' => new Str
+    ]);
+}
+
+
+
+
+    public function records(Request $request)
+    {
+        $query = \App\Models\Backup::query();
+
+        // 🔍 Search by room type or aircon name
+        $search = $request->input('search');
+        if (!empty($search)) {
+            $query->where('drive_name', 'like', "%{$search}%");
+        }
+
+        // 🏠 Filter by room type
+        $room = $request->input('room');
+        if (!empty($room)) {
+            $query->where('drive_name', $room);
+        }
+
+
+        // 🏠 Filter by room type
+        $backup_by = $request->input('backup_by');
+        if (!empty($backup_by)) {
+            $query->where('backup_by', $backup_by);
+        }
+
+        $backups = $query->get();
+
+        return view('it_backup.records', compact('backups', 'search', 'room', 'backup_by'));
     }
+
+
 
     /**
      * Show the form for editing the specified resource.
@@ -35,48 +72,30 @@ class BackupController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'room_code' => 'required',
-            'temperature' => 'required',
-            'image' => 'required|file|mimes:jpg,jpeg,png',
-        ]);
+ public function store(Request $request)
+{
+    $validator = Validator::make($request->all(), [
+        'drive_name'         => 'required|string|max:255',
+        'backup_by'      => 'required|string|max:255',
+        'disk_size_before' => 'required|string|max:255',
+        'disk_size_after' => 'required|string|max:255',
+    ]);
 
-        if ($validator->fails()) {
-            return back()->withErrors($validator)->withInput();
-        }
-
-        try {
-            DB::transaction(function () use ($request) {
-                backup::updateOrCreate([
-                    'id' => $request->id
-                ], [
-                    'user_id' => auth()->user()->id,
-                    'disk_code' => $request->disk_code,
-                    'current_size' => $request->current_size,
-                    'size_after_backup' => $request->size_after_backup,
-                    'image' => $request->image,
-                ]);
-            });
-
-        } catch (\Throwable $th) {
-            Log::error('Temperature Error', [
-                'message' => $th->getMessage(),
-                'file' => $th->getFile(),
-                'line' => $th->getLine()
-            ]);
-        }
+    if ($validator->fails()) {
+        return back()->withErrors($validator)->withInput();
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(backup $backup)
-    {
-        $backup = backup::find($id);
-        if ($backup) {
-            $backup->delete();
-        }
+    // ✅ Save record in database
+    Backup::create([
+        'drive_name'         => $request->drive_name,
+        'backup_by'      => $request->backup_by,
+        'disk_size_before'      => $request->disk_size_before,
+        'disk_size_after'      => $request->disk_size_after,
+        'user_id'           => auth()->id(),
+    ]);
+
+    return redirect()
+        ->route('module.backup.index')
+        ->with('success', 'IT Backup saved successfully!');
     }
 }

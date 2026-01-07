@@ -6,7 +6,7 @@
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8"> 
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
                     <form class="form-control m-3" action="{{ route('module.temperature.index') }}"
@@ -40,11 +40,8 @@
                             </div>
                         </div>
                         <div class="row pt-4">
-                            <div class="col-md-6">
-                                <button class="btn btn-md btn-outline-success w-auto ">Submit</button>
-                            </div>
-                            <div class="col-md-6">
-                                <button class="btn btn-md btn-outline-danger w-auto float-end">Delete</button>
+                            <div class="col-md-12">
+                                <button class="btn btn-md btn-outline-success w-auto float-end">Submit</button>
                             </div>
 
                         </div>

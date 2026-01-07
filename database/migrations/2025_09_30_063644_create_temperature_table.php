@@ -13,11 +13,13 @@ return new class extends Migration {
     {
         Schema::create('temperatures', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id');
             $table->string('room_code');
-            $table->double('temperature');
-            $table->binary('image');
+            $table->decimal('temperature', 5, 2);
+            $table->foreignid('user_id');
+            $table->string('image_path')->nullable();
             $table->timestamps();
+
+            // $table->foreign('user_id')->references('id')->on('users')->onDelete('set null');
         });
     }
 
