@@ -12,6 +12,11 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
 
     {{-- Bootstrap css --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -40,7 +45,7 @@
         <main>
             {{ $slot }}
             <br>
-            <footer class="fixed bottom-0 left-0 w-full bg-gray-50 border-t border-gray-200 py-4 shadow-sm">
+            <!-- <footer class="fixed bottom-0 left-0 w-full bg-gray-50 border-t border-gray-200 py-4 shadow-sm">
                 <div class="max-w-7xl mx-auto px-4 text-center">
                     <p class="text-gray-600 text-sm font-medium">
                         © {{ date('Y') }} Esquire Financing Inc.
@@ -52,7 +57,7 @@
                         </span>
                     </p>
                 </div>
-            </footer>
+            </footer> -->
         </main>
     </div>
 

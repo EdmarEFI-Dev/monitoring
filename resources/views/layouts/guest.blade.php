@@ -5,6 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
         <title>{{ config('app.name', 'Laravel') }}</title>
 
         <!-- Fonts -->
@@ -13,18 +16,51 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+        <style>
+            @media screen and (max-width: 775px) {
+                #mobile{
+                    display: none;
+                }
+                #mobile-login>div{
+                    padding: 10px;
+                }
+            }
+        </style>
     </head>
     <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
+        <div class="d-flex justify-content-between">
+            <div class="col-md-12 col-lg-6" id="mobile">
+                    <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900">
+                        <div>
+                            <a href="/">
+                                <!-- <x-application-logo class="w-20 h-20 fill-current text-gray-500" /> -->
+                                    <div style="display: flex; justify-content: center;">
+                                    <img src="images/logos.png" alt="logo" width="100%">
+                                    </div>
+                            </a>
+                        </div>
+                    </div>
             </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
+            <div class="col-md-12 col-lg-6" id="mobile-login">
+            <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900">
+                <div>
+                    <a href="/">
+                        <!-- <x-application-logo class="w-20 h-20 fill-current text-gray-500" /> -->
+                        <div style="display: flex; justify-content: center;">
+                            <img src="images/esquire_new_logo.png" alt="logo" width="20%">
+                        </div>
+                        <div style="display: flex; justify-content: center;">
+                            <p style="font-size: 30px; font-weight: 600; font-family:'Times New Roman', Times, serif">IT - MONITORING</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg">
+                    {{ $slot }}
+                </div>
             </div>
+            
+        </div>
         </div>
     </body>
 </html>

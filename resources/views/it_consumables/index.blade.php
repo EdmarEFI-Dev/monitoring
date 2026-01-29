@@ -1,3 +1,4 @@
+@include('master')
 <x-app-layout>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -161,7 +162,8 @@
         }
 
         /* ===== Modal ===== */
-        .modal {
+        /* .modal {
+
             position: fixed;
             inset: 0;
             display: none;
@@ -170,13 +172,13 @@
             background: rgba(0, 0, 0, 0.45);
             z-index: 50;
             padding: 1rem;
-        }
+        } */
 
-        .modal.show {
+        /* .modal.show {
             display: flex;
-        }
+        } */
 
-        .modal-content {
+        /* .modal-content {
             background: #fff;
             border-radius: 1.25rem;
             width: 100%;
@@ -186,7 +188,7 @@
             animation: fadeIn 0.25s ease-in-out;
             max-height: 90vh;
             overflow-y: auto;
-        }
+        } */
 
         @keyframes fadeIn {
             from {
@@ -200,7 +202,7 @@
             }
         }
 
-        .modal-content input,
+        /* .modal-content input,
         .modal-content select {
             width: 100%;
             margin-top: 0.5rem;
@@ -213,7 +215,7 @@
         .modal-content button {
             border-radius: 0.5rem;
             font-weight: 500;
-        }
+        } */
 
         .btn-cancel {
             background: #e5e7eb;
@@ -232,26 +234,7 @@
         .btn-save:hover {
             background: #1e40af;
         }
-
-        /* ===== Fixed Footer ===== */
-        footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: #f9fafb;
-            border-top: 1px solid #e5e7eb;
-            text-align: center;
-            padding: 0.75rem 1rem;
-            font-size: 0.85rem;
-            color: #6b7280;
-            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
-        }
-
-        footer span {
-            font-weight: 600;
-            color: #2563eb;
-        }
+        
 
         /* ================= MOBILE RESPONSIVE FIX ================= */
         @media (max-width: 640px) {
@@ -293,11 +276,11 @@
                 padding: 0.6rem;
             }
 
-            .modal-content {
+            /* .modal-content {
                 width: 100%;
                 max-width: 95%;
                 padding: 1rem;
-            }
+            } */
         }
 
         /* For tablets */
@@ -320,121 +303,89 @@
                 IT Consumables
             </h2>
             <p class="text-gray-600 text-sm mt-1 italic" style="font-style: italic !important;">
-                Real-time monitoring of IT IT Consumables readings
+                Real-time monitoring of IT Consumables readings
             </p>
         </div>
 
         <div class="action-buttons">
             <a href="{{ route('dashboard') }}" class="action-btn btn-dashboard">🏠 Dashboard</a>
-            <button id="openModalBtn" class="action-btn btn-add">➕ Add Record</button>
-            <a href="{{ route('module.consumables.records') }}" class="action-btn btn-view">📋 View Records</a>
+            @if ($main_tab==1)
+                <button id="openModalBtn" onclick="sanitize('emp')" class="action-btn btn-add">➕ Add {{ 'Employee' }}</button>
+            @elseif ($main_tab==2)
+                <button id="openModalBtn" onclick="showModal()" class="action-btn btn-add">➕ Add {{ 'Product' }}</button>
+            @else
+                <button id="openModalBtn" onclick="sanitize()" class="action-btn btn-add">➕ Add {{ 'Request' }}</button>
+            @endif
+            <!-- <a href="" class="action-btn btn-view">📋 View Records</a> -->
+             @if($main_tab == 1 && $user->role == 'admin')
+                <button class="action-btn btn-view" onclick="sanitize('file')"><i class="bi bi-database-fill-up"></i>Import Employees</button>
+            @endif
+            @if($main_tab==2 && $user->role == 'admin')
+                <a href="{{ route('actions') }}" class="action-btn btn-view"><i class="bi bi-house-gear-fill"></i> Admin Settings</a>
+            @endif
+            
+            <!-- <button onclick="openModalBtn" class="action-btn btn-add">Actions</button> -->
         </div>
     </x-slot>
-
-    <div class="py-10 px-4 sm:px-6 lg:px-8 bg-white min-h-screen">
-        @if (session('success'))
-            <div id="success-alert"
-                class="mb-6 bg-green-100 text-green-800 border border-green-200 px-4 py-3 rounded-lg text-center font-medium shadow-sm">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        @if ($temperatures->isEmpty())
-            <div class="text-center py-20">
-                <p class="text-gray-500 text-lg">No Consumable records found.</p>
-            </div>
-        @else
-            <div class="temperature-grid">
-                @foreach ($consumables as $temp)
-                    <div class="temperature-card">
-                        <h3>{{ $temp->room_code }}</h3>
-                        <span class="temp-date">{{ $temp->created_at->format('M d, Y') }}</span>
-                        <p class="temp-value">{{ $temp->temperature }}°C</p>
-
-                        <hr>
-
-                        @if ($temp->image_path)
-                            <a href="{{ asset('storage/' . $temp->image_path) }}" target="_blank">
-                                <img src="{{ asset('storage/' . $temp->image_path) }}" alt="Room Image">
-                            </a>
+    
+    <div class="container">
+        <div class="card">
+            <div class="card-body">
+                <div class="col-4 mb-3">
+                    <ul class="custom_main_tab">
+                        <li class="{{ $main_tab==1 ? 'tab-layout btn-active' : 'tab-layout btn-deactive' }}"> <!-- <button class="btn btn-primary">Dashboard</button> -->
+                            <a href="{{ route('select_main_tab', 1) }}">Employees</a>
+                        </li>
+                        <li class="{{ $main_tab==2 ? 'tab-layout btn-active' : 'tab-layout btn-deactive' }}">
+                            <a href="{{ route('select_main_tab', 2) }}">Products</a>
+                        </li>
+                        @if($user->role == 'admin')
+                        <li class="{{ $main_tab==3 ? 'tab-layout btn-active' : 'tab-layout btn-deactive'}}">
+                            <a href="{{ route('select_main_tab', 3) }}">Procurements</a>
+                        </li>
                         @endif
-
-                        <div class="temp-stats">
-                            <div>🌡️ Min: <strong>{{ $temp->temperature }}°C</strong></div>
-                            <div>🔥 Max: <strong>{{ $temp->temperature }}°C</strong></div>
-                        </div>
+                    </ul>
+                </div>
+                <div class="indexCont">
+                    <div class="card">
+                        @if ($main_tab==1)
+                            <div class="employeeCont">
+                                @include('it_consumables.employee')
+                            </div>
+                        @endif
+                        @if ($main_tab==2)
+                            <div class="productCont">
+                                @include('it_consumables.product')
+                            </div>
+                        @endif
+                        @if ($main_tab==3)
+                            <div class="procurementCont">
+                                <div id="app" data-products='@json($get_products)'></div>
+                                <div id="request" data-request='@json($request_list)'></div>
+                                @include('it_consumables.procurement')
+                            </div>
+                        @endif
                     </div>
-                @endforeach
+                </div>
             </div>
-        @endif
-    </div>
-
-    {{-- Modal --}}
-    <div id="addRecordModal" class="modal">
-        <div class="modal-content">
-            <h2 class="text-lg font-semibold text-center text-gray-800">Add Consumables Record</h2>
-            <form method="POST" action="{{ route('module.consumables.store') }}" enctype="multipart/form-data"
-                class="space-y-4 mt-4">
-                @csrf
-                <div>
-                    <label class="block text-gray-700 text-sm mb-1">Room</label>
-                    <select name="room_code" required>
-                        <option value="">-- Select Room --</option>
-                        <option value="Server Room - FCU S9-01">Server Room FCU S9-01</option>
-                        <option value="Server Room - FCU S10-01">Server Room FCU S10-01</option>
-                        <option value="IDF Room - FCU S11-01">IDF Room FCU S11-01</option>
-                        <option value="IDF Room - FCU S12-01">IDF Room FCU S12-01</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-gray-700 text-sm mb-1">Temperature (°C)</label>
-                    <input type="number" name="temperature" step="0.1" required>
-                </div>
-
-                <div>
-                    <label class="block text-gray-700 text-sm mb-1">Attach Image (optional)</label>
-                    <input type="file" name="image">
-                </div>
-
-                <div class="flex flex-col sm:flex-row justify-end gap-2 pt-2">
-                    <button type="button" id="closeModalBtn" class="btn-cancel px-4 py-2">Cancel</button>
-                    <button type="submit" class="btn-save px-4 py-2">Save</button>
-                </div>
-            </form>
         </div>
     </div>
-
-    <footer>
-        © {{ date('Y') }} Esquire Financing Inc.<br>
-        Designed & Developed by <span>John Kenneth Martin Wagan</span>
-    </footer>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const modal = document.getElementById('addRecordModal');
-            const openBtn = document.getElementById('openModalBtn');
-            const closeBtn = document.getElementById('closeModalBtn');
-            const form = modal.querySelector('form');
-
-            openBtn.addEventListener('click', () => modal.classList.add('show'));
-            const closeModal = () => {
-                modal.classList.remove('show');
-                form.reset();
-            };
-            closeBtn.addEventListener('click', closeModal);
-            modal.addEventListener('click', e => {
-                if (e.target === modal) closeModal();
-            });
-
-            const successAlert = document.getElementById('success-alert');
-            if (successAlert) {
-                setTimeout(() => {
-                    successAlert.style.transition = 'opacity 0.5s';
-                    successAlert.style.opacity = '0';
-                    setTimeout(() => location.reload(), 600);
-                }, 1500);
-            }
-        });
-    </script>
 </x-app-layout>
+@include('footer')
+<!-- Methods -->
+ @if($main_tab==2)
+    @include('it_consumables.functions.product_function')
+ @elseif($main_tab == 3)
+    @include('it_consumables.functions.procurement_function')
+ @endif
+@if($main_tab==1)
+    @include('it_consumables.functions.employee_function')
+@endif
+
+<!-- Data table -->
+@include('dataTable.data_table');
+
+
+
+
+

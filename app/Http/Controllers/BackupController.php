@@ -91,7 +91,7 @@ class BackupController extends Controller
         'backup_by'      => $request->backup_by,
         'disk_size_before'      => $request->disk_size_before,
         'disk_size_after'      => $request->disk_size_after,
-        'user_id'           => auth()->id(),
+        'user_id'           => auth()->user()->id(),
     ]);
 
     return redirect()
