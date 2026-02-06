@@ -18,9 +18,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\UserController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', fn() => redirect()->route('login'));
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -47,18 +45,18 @@ Route::middleware('auth')->group(function () {
 
 
     Route::get('/consumables', [ConsumablesController::class, 'index'])->name('module.consumables.index');
-    Route::get('consumables/actions', [ConsumablesController::class,'actions'])->name('actions')->can('is-admin');
-    Route::get('select_main_tab/{id}', [ConsumablesController::class,'select_main_tab'])->name('select_main_tab');
-    Route::get('/sanitize',[ConsumablesController::class,'sanitize'])->name('sanitize');
+    Route::get('consumables/actions', [ConsumablesController::class, 'actions'])->name('actions')->can('is-admin');
+    Route::get('select_main_tab/{id}', [ConsumablesController::class, 'select_main_tab'])->name('select_main_tab');
+    Route::get('/sanitize', [ConsumablesController::class, 'sanitize'])->name('sanitize');
 
     // 
-    Route::post('/store_storage_type', [ConsumablesController::class,'store_storage_type'])->name('store_storage_type');
-    Route::get('selected_tab/{id}', [ConsumablesController::class,'selected_tab'])->name('selected_tab');
+    Route::post('/store_storage_type', [ConsumablesController::class, 'store_storage_type'])->name('store_storage_type');
+    Route::get('selected_tab/{id}', [ConsumablesController::class, 'selected_tab'])->name('selected_tab');
     // Storage Type
-    Route::get('storagetype_edit/{id}', [ConsumablesController::class,'edit_stor_type'])->name('module.it_consumables.action.storagetype_edit');
+    Route::get('storagetype_edit/{id}', [ConsumablesController::class, 'edit_stor_type'])->name('module.it_consumables.action.storagetype_edit');
     // Storage
-    Route::post('store_storage', [StoreHouseController::class,'store'])->name('store_storage');
-    Route::get('storage_edit/{id}', [StoreHouseController::class,'edit'])->name('storage_edit');
+    Route::post('store_storage', [StoreHouseController::class, 'store'])->name('store_storage');
+    Route::get('storage_edit/{id}', [StoreHouseController::class, 'edit'])->name('storage_edit');
     // Brand
     Route::post('store_brand', [BrandController::class, 'store'])->name('store_brand');
     Route::get('brand_edit/{id}', [BrandController::class, 'edit'])->name('brand_edit');
@@ -66,51 +64,49 @@ Route::middleware('auth')->group(function () {
     Route::post('store_product_status', [ProductStatusController::class, 'store'])->name('store_product_status');
     Route::get('product_status_edit/{id}', [ProductStatusController::class, 'edit'])->name('product_status_edit');
     // Product Category
-    Route::post('store_product_category', [ProductCategoryController::class,'store'])->name('store_product_cat');
-    Route::get('product_category_edit/{id}', [ProductCategoryController::class,'edit'])->name('product_category_edit');
+    Route::post('store_product_category', [ProductCategoryController::class, 'store'])->name('store_product_cat');
+    Route::get('product_category_edit/{id}', [ProductCategoryController::class, 'edit'])->name('product_category_edit');
 
     // Product
-    Route::post('store_product', [ProductController::class,'store'])->name('store_product');
-    Route::get('edit_product/{id}', [ProductController::class,'edit'])->name('edit_product');
+    Route::post('store_product', [ProductController::class, 'store'])->name('store_product');
+    Route::get('edit_product/{id}', [ProductController::class, 'edit'])->name('edit_product');
     // filterinf product page
-    Route::get('fiterStorage/{id}', [ProductController::class,'fiter_storage']);
-    Route::get('fiterBrand/{id}', [ProductController::class,'fiter_brand']);
-    Route::get('filterProdCat/{id}', [ProductController::class,'filter_prod_cat']);
+    Route::get('fiterStorage/{id}', [ProductController::class, 'fiter_storage']);
+    Route::get('fiterBrand/{id}', [ProductController::class, 'fiter_brand']);
+    Route::get('filterProdCat/{id}', [ProductController::class, 'filter_prod_cat']);
     // Procurement
 
     // filtering
-    Route::get('filter_dt_cat/{cat}/{brand}',[ProcurementController::class,'filter_dt_cat']);
+    Route::get('filter_dt_cat/{cat}/{brand}', [ProcurementController::class, 'filter_dt_cat']);
     // Route::get('filter_dt_brand/{id}', [ProcurementController::class,'filter_dt_brand']);
-    Route::post('store_request',[ProcurementController::class, 'store'])->name('store_request');
+    Route::post('store_request', [ProcurementController::class, 'store'])->name('store_request');
     // Received Items
-    Route::post('store_items', [ReceivedItemController::class,'store'])->name('store_items');
+    Route::post('store_items', [ReceivedItemController::class, 'store'])->name('store_items');
     // Assigning
 
     Route::get('assign_item/{id}', [ReceivedItemController::class, 'index'])->name('assign_item');
-    Route::get('get_item/{id}',[ReceivedItemController::class,'get_data'])->name('get_item');
-    Route::post('/update_items', [ReceivedItemController::class,'update'])->name('update_items');
+    Route::get('get_item/{id}', [ReceivedItemController::class, 'get_data'])->name('get_item');
+    Route::post('/update_items', [ReceivedItemController::class, 'update'])->name('update_items');
 
     // History
-    Route::get('/assign_his/{id}',[ReceivedItemController::class,'history']);
-    
+    Route::get('/assign_his/{id}', [ReceivedItemController::class, 'history']);
+
     Route::get('register', [RegisteredUserController::class, 'create'])
-            ->name('register')->can('is-admin');
+        ->name('register')->can('is-admin');
 
     Route::post('register', [RegisteredUserController::class, 'store'])->can('is-admin');
     // Employee
-    Route::post('store_employee', [EmployeeController::class,'store'])->name('store_employee');
-    Route::get('get_emp/{id}',[EmployeeController::class, 'edit']);
-    Route::get('/view_items/{id}',[EmployeeController::class,'view_items']);
-    Route::post('store_file',[EmployeeController::class,'store_file'])->name('store_file');
+    Route::post('store_employee', [EmployeeController::class, 'store'])->name('store_employee');
+    Route::get('get_emp/{id}', [EmployeeController::class, 'edit']);
+    Route::get('/view_items/{id}', [EmployeeController::class, 'view_items']);
+    Route::post('store_file', [EmployeeController::class, 'store_file'])->name('store_file');
 
-    Route::post('store_user', [UserController::class,'store'])->name('store_user');
-    Route::get('user_edit/{id}',[UserController::class,'edit']); 
+    Route::post('store_user', [UserController::class, 'store'])->name('store_user');
+    Route::get('user_edit/{id}', [UserController::class, 'edit']);
 });
 
-Route::middleware(['auth','can:is-admin'])->group(
-    function(){
-        
-    }
+Route::middleware(['auth', 'can:is-admin'])->group(
+    function () {}
 );
 
 require __DIR__ . '/auth.php';
