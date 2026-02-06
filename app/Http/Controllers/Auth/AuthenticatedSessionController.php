@@ -29,7 +29,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        $check = Hash::check('P@ssw0rd',auth()->user()->password);
+        $check = Hash::check('Password@1', auth()->user()->password);
         if ($check) {
             return redirect()->route('profile.edit');
         }
