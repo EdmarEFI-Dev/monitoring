@@ -16,21 +16,21 @@ class TemperatureController extends Controller
      */
     public function index()
     {
-    $temperatures = Temperature::latest()->get();
+        $temperatures = Temperature::latest()->get();
 
-    return view('room_temperature.index', [
-        'temperatures' => $temperatures,
-        'Str' => new Str
-    ]);
-}
+        return view('room_temperature.index', [
+            'temperatures' => $temperatures,
+            'Str' => new Str
+        ]);
+    }
 
     /**
      * Show the form for editing the specified resource.
      */
 
-      public function records(Request $request)
+    public function records(Request $request)
     {
-        $query = \App\Models\Temperature::query();
+        $query = Temperature::query();
 
         // 🔍 Search by room type or aircon name
         $search = $request->input('search');
@@ -65,45 +65,44 @@ class TemperatureController extends Controller
         } else {
             return view('room_temperature.edit');
         }
-
     }
 
 
     /**
      * Store a newly created resource in storage.
      */
-   public function store(Request $request)
-{
-    $validator = Validator::make($request->all(), [
-        'room_code'   => 'required|string|max:255',
-        'temperature' => 'required|numeric',
-        'image'       => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
-    ]);
+    public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'room_code'   => 'required|string|max:255',
+            'temperature' => 'required|numeric',
+            'image'       => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
+        ]);
 
-    if ($validator->fails()) {
-        return back()->withErrors($validator)->withInput();
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
+        }
+
+        // ✅ Always initialize first to avoid undefined variable
+        $imagePath = null;
+
+        // ✅ Handle file upload if image is provided
+        if ($request->hasFile('image') && $request->file('image')->isValid()) {
+            $imagePath = $request->file('image')->store('temperature_images', 'public');
+        }
+
+        // ✅ Save the record in the database
+        Temperature::create([
+            'room_code'   => $request->room_code,
+            'temperature' => $request->temperature,
+            'user_id'     => auth()->id(), // optional if you have user_id column
+            'image_path'  => $imagePath,   // now this is defined
+        ]);
+
+        return redirect()
+            ->route('module.temperature.index')
+            ->with('success', 'Temperature saved successfully!');
     }
-
-    // ✅ Always initialize first to avoid undefined variable
-    $imagePath = null;
-
-    // ✅ Handle file upload if image is provided
-    if ($request->hasFile('image') && $request->file('image')->isValid()) {
-        $imagePath = $request->file('image')->store('temperature_images', 'public');
-    }
-
-    // ✅ Save the record in the database
-    Temperature::create([
-        'room_code'   => $request->room_code,
-        'temperature' => $request->temperature,
-        'user_id'     => auth()->id(), // optional if you have user_id column
-        'image_path'  => $imagePath,   // now this is defined
-    ]);
-
-    return redirect()
-        ->route('module.temperature.index')
-        ->with('success', 'Temperature saved successfully!');
-}
 
     /**
      * Remove the specified resource from storage.
