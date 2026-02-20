@@ -88,7 +88,11 @@ class TemperatureController extends Controller
 
         // ✅ Handle file upload if image is provided
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
-            $imagePath = $request->file('image')->store('temperature_images', 'public');
+
+            $image = $request->file('image');
+            $imageName = time() . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('temperature_images'), $imageName);
+            $imagePath = "temperature_images/$imageName";
         }
 
         // ✅ Save the record in the database

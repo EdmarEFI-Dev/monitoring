@@ -354,8 +354,8 @@
                         <hr>
 
                         @if ($temp->image_path)
-                            <a href="{{ asset('storage/' . $temp->image_path) }}" target="_blank">
-                                <img src="{{ asset('storage/' . $temp->image_path) }}" alt="Room Image">
+                            <a href="{{ asset($temp->image_path) }}" target="_blank">
+                                <img src="{{ asset($temp->image_path) }}" alt="Room Image">
                             </a>
                         @endif
 

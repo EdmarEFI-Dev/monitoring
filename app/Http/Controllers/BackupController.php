@@ -18,10 +18,10 @@ class BackupController extends Controller
     {
         $backups = backup::latest()->get();
         return view('it_backup.index', [
-        'backups' => $backups,
-        'Str' => new Str
-    ]);
-}
+            'backups' => $backups,
+            'Str' => new Str
+        ]);
+    }
 
 
 
@@ -72,30 +72,30 @@ class BackupController extends Controller
     /**
      * Store a newly created resource in storage.
      */
- public function store(Request $request)
-{
-    $validator = Validator::make($request->all(), [
-        'drive_name'         => 'required|string|max:255',
-        'backup_by'      => 'required|string|max:255',
-        'disk_size_before' => 'required|string|max:255',
-        'disk_size_after' => 'required|string|max:255',
-    ]);
+    public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'drive_name'         => 'required|string|max:255',
+            'backup_by'      => 'required|string|max:255',
+            'disk_size_before' => 'required|string|max:255',
+            'disk_size_after' => 'required|string|max:255',
+        ]);
 
-    if ($validator->fails()) {
-        return back()->withErrors($validator)->withInput();
-    }
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
+        }
 
-    // ✅ Save record in database
-    Backup::create([
-        'drive_name'         => $request->drive_name,
-        'backup_by'      => $request->backup_by,
-        'disk_size_before'      => $request->disk_size_before,
-        'disk_size_after'      => $request->disk_size_after,
-        'user_id'           => auth()->user()->id(),
-    ]);
+        // ✅ Save record in database
+        Backup::create([
+            'drive_name'         => $request->drive_name,
+            'backup_by'      => $request->backup_by,
+            'disk_size_before'      => $request->disk_size_before,
+            'disk_size_after'      => $request->disk_size_after,
+            'user_id'           => auth()->id(),
+        ]);
 
-    return redirect()
-        ->route('module.backup.index')
-        ->with('success', 'IT Backup saved successfully!');
+        return redirect()
+            ->route('module.backup.index')
+            ->with('success', 'IT Backup saved successfully!');
     }
 }
