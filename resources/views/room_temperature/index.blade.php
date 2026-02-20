@@ -339,6 +339,16 @@
             </div>
         @endif
 
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         @if ($temperatures->isEmpty())
             <div class="text-center py-20">
                 <p class="text-gray-500 text-lg">No temperature records found.</p>
