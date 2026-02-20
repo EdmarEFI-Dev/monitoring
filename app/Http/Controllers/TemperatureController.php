@@ -76,7 +76,7 @@ class TemperatureController extends Controller
         $validator = Validator::make($request->all(), [
             'room_code'   => 'required|string|max:255',
             'temperature' => 'required|numeric',
-            'image'       => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
+            'image'       => 'nullable|image|mimes:jpg,jpeg,png,gif',
         ]);
 
         if ($validator->fails()) {
