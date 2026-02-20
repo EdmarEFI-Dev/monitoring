@@ -283,7 +283,7 @@
                                 <td class="temp-value">{{ $temp->temperature }}°C</td>
                                 <td>
                                     @if ($temp->image_path)
-                                        <a href="{{ asset('storage/' . $temp->image_path) }}" target="_blank"
+                                        <a href="{{ asset($temp->image_path) }}" target="_blank"
                                             class="text-blue-600 hover:underline">View</a>
                                     @else
                                         <span class="text-gray-400">No image</span>
