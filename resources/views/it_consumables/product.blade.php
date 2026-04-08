@@ -6,10 +6,10 @@
                     <select name="storage" id="storage" class="form-control" onchange="filterStorage()" aria-label="Default select example">
                         <option value="0">--All--</option>
                         @foreach ($get_storages as $data)
-                            <option 
+                            <option
                             @if ($filter_storage == $data->id)
                                 selected
-                            @endif 
+                            @endif
                             value="{{ $data->id }}"
                             >{{ $data->name }}</option>
                         @endforeach
@@ -38,7 +38,7 @@
                     <select name="product_cat" id="product_cat" class="form-control" onchange="filterProdCat()">
                         <option value="0">--All--</option>
                         @foreach ($get_prod_cat as $data)
-                            <option 
+                            <option
                             @if($filter_product_cat == $data->id)
                                 selected
                             @endif
@@ -56,7 +56,7 @@
                 <tr>
                     <th>Name</th>
                     <th>Description</th>
-                    <th>Cabinet</th>
+                    <th>Room</th>
                     <th>Brand</th>
                     <th>Product Category</th>
                     <th>Added By</th>
@@ -106,7 +106,7 @@
                         <select name="store_house_id" id="store_house_id" class="form-control" value="{{ old('store_house_id', session('fetch_product.store_house_id')) }}">
                             <option value="">--Select---</option>
                             @foreach ($get_storages as $data)
-                                <option value="{{ $data->id }}" 
+                                <option value="{{ $data->id }}"
                                     @if (session('fetch_product.store_house_id') == $data->id)
                                         selected
                                     @endif
@@ -162,4 +162,3 @@
         </div>
     </div>
 
-    
