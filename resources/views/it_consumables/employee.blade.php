@@ -1,6 +1,8 @@
 <div class="card p-3 mb-5">
     <div class="row">
         <div class="p-1">
+            <button onclick="loadEmployees('')" class="btn btn-primary">Active</button>
+            <button onclick="loadEmployees('archived')" class="btn btn-secondary">Archived</button>
             <table id="myTable" class="display">
                 <thead>
                     <tr>
@@ -15,12 +17,22 @@
                             <td>{{ $data->emp_no }}</td>
                             <td>{{ $data->name }}</td>
                             <td>
-                                {{-- @if ($user == 'admin') --}}
-                                <button onclick="editEmp('{{ $data->id }}'); sanitize('emp');"
-                                    class="btn btn-warning"><i class="bi bi-pencil-square"></i></button>
-                                {{-- @endif --}}
-                                <button onclick="viewItem('{{ $data->id }}')" class="btn btn-success"><i
-                                        class="bi bi-eye"></i></button>
+                                @if ($type == '')
+                                    <button onclick="editEmp('{{ $data->id }}'); sanitize('emp');"
+                                        class="btn btn-warning"><i class="bi bi-pencil-square"></i></button>
+                                    {{-- @endif --}}
+                                    <button onclick="viewItem('{{ $data->id }}')" class="btn btn-success"><i
+                                            class="bi bi-eye"></i></button>
+
+                                    <button onclick="archivedEmp('{{ $data->id }}')" class="btn btn-danger"><i
+                                            class="bi bi-archive"></i></button>
+                                    {{-- @if ($user == 'admin') --}}
+                                @else
+                                    <button onclick="restoreEmp('{{ $data->id }}')" class="btn btn-danger"><i
+                                            class="bi bi-archive"></i></button>
+                                @endif
+
+
                             </td>
                         </tr>
                     @endforeach
