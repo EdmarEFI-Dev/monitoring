@@ -30,7 +30,8 @@
         const brand =  document.getElementById('brand_id').value;
         
         if(cat !='0', brand!='0'){
-             window.location.href="filter_dt_cat/" + cat +'/'+brand;
+            window.location.href="filter_dt_cat/" + cat +'/'+brand;
+             
         }
 
     }
@@ -55,7 +56,7 @@
         );
         products.forEach(item =>{
             if(item.id == value){
-                document.getElementById('display_prod').value = item.product_name;
+                document.getElementById('display_prod').value = item.product.name;
             }
         })
         $('#receivedModal').modal('show');
