@@ -21,6 +21,9 @@
                                 {{-- @endif --}}
                                 <button onclick="viewItem('{{ $data->id }}')" class="btn btn-success"><i
                                         class="bi bi-eye"></i></button>
+
+                                <button onclick="viewItem('{{ $data->id }}')" class="btn btn-danger"><i
+                                        class="bi bi-archive"></i></button>
                             </td>
                         </tr>
                     @endforeach
