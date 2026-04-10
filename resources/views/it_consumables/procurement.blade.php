@@ -39,9 +39,12 @@
                                         </button>
 
     @else
-        <button onclick="receivedRequest('{{ $data->id }}')" class="btn btn-warning">
+    @if ($data->is_received)
+    <button onclick="receivedRequest('{{ $data->id }}')" class="btn btn-warning">
             <i class="bi bi-receipt"></i>
         </button>
+        
+    @endif
 
         <button class="btn btn-danger" data-toggle="modal" data-target="#archiveModal" onclick="archPro('{{ $data->id }}')">
             <i class="bi bi-archive"></i>
