@@ -234,7 +234,7 @@
         .btn-save:hover {
             background: #1e40af;
         }
-        
+
 
         /* ================= MOBILE RESPONSIVE FIX ================= */
         @media (max-width: 640px) {
@@ -309,56 +309,62 @@
 
         <div class="action-buttons">
             <a href="{{ route('dashboard') }}" class="action-btn btn-dashboard">🏠 Dashboard</a>
-            @if ($main_tab==1)
-                <button id="openModalBtn" onclick="sanitize('emp')" class="action-btn btn-add">➕ Add {{ 'Employee' }}</button>
-            @elseif ($main_tab==2)
-                <button id="openModalBtn" onclick="showModal()" class="action-btn btn-add">➕ Add {{ 'Product' }}</button>
+            @if ($main_tab == 1)
+                <button id="openModalBtn" onclick="sanitize('emp')" class="action-btn btn-add">➕ Add
+                    {{ 'Employee' }}</button>
+            @elseif ($main_tab == 2)
+                <button id="openModalBtn" onclick="showModalAdd()" class="action-btn btn-add">➕ Add
+                    {{ 'Product' }}</button>
             @else
-                <button id="openModalBtn" onclick="sanitize()" class="action-btn btn-add">➕ Add {{ 'Request' }}</button>
+                <button id="openModalBtn" onclick="sanitize()" class="action-btn btn-add">➕ Add
+                    {{ 'Request' }}</button>
             @endif
             <!-- <a href="" class="action-btn btn-view">📋 View Records</a> -->
-             @if($main_tab == 1 && $user->role == 'admin')
-                <button class="action-btn btn-view" onclick="sanitize('file')"><i class="bi bi-database-fill-up"></i>Import Employees</button>
+            @if ($main_tab == 1 && $user->role == 'admin')
+                <button class="action-btn btn-view" onclick="sanitize('file')"><i
+                        class="bi bi-database-fill-up"></i>Import Employees</button>
             @endif
-            @if($main_tab==2 && $user->role == 'admin')
-                <a href="{{ route('actions') }}" class="action-btn btn-view"><i class="bi bi-house-gear-fill"></i> Admin Settings</a>
+            @if ($main_tab == 2 && $user->role == 'admin')
+                <a href="{{ route('actions') }}" class="action-btn btn-view"><i class="bi bi-house-gear-fill"></i> Admin
+                    Settings</a>
             @endif
-            
+
             <!-- <button onclick="openModalBtn" class="action-btn btn-add">Actions</button> -->
         </div>
     </x-slot>
-    
+
     <div class="container">
         <div class="card">
             <div class="card-body">
                 <div class="col-4 mb-3">
                     <ul class="custom_main_tab">
-                        <li class="{{ $main_tab==1 ? 'tab-layout btn-active' : 'tab-layout btn-deactive' }}"> <!-- <button class="btn btn-primary">Dashboard</button> -->
+                        <li class="{{ $main_tab == 1 ? 'tab-layout btn-active' : 'tab-layout btn-deactive' }}">
+                            <!-- <button class="btn btn-primary">Dashboard</button> -->
                             <a href="{{ route('select_main_tab', 1) }}">Employees</a>
                         </li>
-                        <li class="{{ $main_tab==2 ? 'tab-layout btn-active' : 'tab-layout btn-deactive' }}">
+                        <li class="{{ $main_tab == 2 ? 'tab-layout btn-active' : 'tab-layout btn-deactive' }}">
                             <a href="{{ route('select_main_tab', 2) }}">Products</a>
                         </li>
-                        @if($user->role == 'admin')
-                        <li class="{{ $main_tab==3 ? 'tab-layout btn-active' : 'tab-layout btn-deactive'}}">
-                            <a href="{{ route('select_main_tab', 3) }}">Procurements</a>
-                        </li>
+                        @if ($user->role == 'admin')
+                            <li class="{{ $main_tab == 3 ? 'tab-layout btn-active' : 'tab-layout btn-deactive' }}">
+                                <a href="{{ route('select_main_tab', 3) }}">Procurements</a>
+                            </li>
                         @endif
                     </ul>
                 </div>
                 <div class="indexCont">
                     <div class="card">
-                        @if ($main_tab==1)
+                        @if ($main_tab == 1)
                             <div class="employeeCont">
                                 @include('it_consumables.employee')
                             </div>
                         @endif
-                        @if ($main_tab==2)
+                        @if ($main_tab == 2)
                             <div class="productCont">
                                 @include('it_consumables.product')
                             </div>
                         @endif
-                        @if ($main_tab==3)
+                        @if ($main_tab == 3)
                             <div class="procurementCont">
                                 <div id="app" data-products='@json($get_products)'></div>
                                 <div id="request" data-request='@json($request_list)'></div>
@@ -373,19 +379,14 @@
 </x-app-layout>
 @include('footer')
 <!-- Methods -->
- @if($main_tab==2)
+@if ($main_tab == 2)
     @include('it_consumables.functions.product_function')
- @elseif($main_tab == 3)
+@elseif($main_tab == 3)
     @include('it_consumables.functions.procurement_function')
- @endif
-@if($main_tab==1)
+@endif
+@if ($main_tab == 1)
     @include('it_consumables.functions.employee_function')
 @endif
 
 <!-- Data table -->
 @include('dataTable.data_table');
-
-
-
-
-
