@@ -83,6 +83,8 @@ Route::middleware('auth')->group(function () {
     // Received Items
     Route::post('store_items', [ReceivedItemController::class, 'store'])->name('store_items');
     // Assigning
+    Route::get('destroy_procurement/{id}', [ProcurementController::class, 'destroy'])->name('destroy_procurement');
+    Route::get('restore_procurement/{id}', [ProcurementController::class, 'restore'])->name('restore_procurement');
 
     Route::get('assign_item/{id}', [ReceivedItemController::class, 'index'])->name('assign_item');
     Route::get('get_item/{id}', [ReceivedItemController::class, 'get_data'])->name('get_item');

@@ -34,4 +34,12 @@ class ProcurementController extends Controller
     //     session()->put('procure_brand', $id);
     //     return redirect()->route('module.consumables.index');
     // }
+
+    public function destroy($id){
+        return response()->json(['data' => Procurement::find($id)->delete()], 200);
+    }
+
+    public function restore($id){
+        return response()->json(['data' => Procurement::withTrashed()->find($id)->restore()], 200);
+    }
 }

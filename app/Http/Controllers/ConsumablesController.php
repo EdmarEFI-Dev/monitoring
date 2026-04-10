@@ -28,7 +28,7 @@ class ConsumablesController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $main_tab = session("selected_key_tab", "2");
         $user = auth()->user();
@@ -67,26 +67,50 @@ class ConsumablesController extends Controller
             ->when($filter_product_cat > 0, fn($query) => $query->where('products.product_cat_id', $filter_product_cat))
             ->with(['store_house', 'brand', 'product_category','user'])->get();
 
-           $products->map(function($query){
-                $query->qty = ReceivedItem::where('product_id',$query->id)->where('product_status_id','!=',4)->sum('qty');
-                $query->in_used = ReceivedItem::where('product_id',$query->id)->where('product_status_id',3)->sum('qty');
-                return $query;
-           });
+        //    $products->map(function($query){
+        //         $query->qty = ReceivedItem::where('product_id',$query->id)->where('product_status_id','!=',4)->sum('qty');
+        //         $query->in_used = ReceivedItem::where('product_id',$query->id)->where('product_status_id',3)->sum('qty');
+        //         return $query;
+        //    });
+        // }
+            $products->map(function($query){
+
+    $query->qty = ReceivedItem::where('product_id',$query->id)
+        ->where('product_status_id','!=',4)
+        ->whereHas('procurement', function($q){
+            $q->whereNull('deleted_at');
+        })
+        ->sum('qty');
+
+    $query->in_used = ReceivedItem::where('product_id',$query->id)
+        ->where('product_status_id',3)
+        ->whereHas('procurement', function($q){
+            $q->whereNull('deleted_at');
+        })
+        ->sum('qty');
+
+    return $query;
+});
         }
         if($main_tab == 3){
             if($check_cat > 0 && $check_brand > 0){
                 $get_products = Product::where('product_cat_id', $check_cat)->where('brand_id',$check_brand)->get();
             }
 
-            $request_list = Procurement::with('product')->orderBy('id', 'desc')->get();
+            if ($request->type =='archived') {
+                $request_list = Procurement::onlyTrashed()->with('product')->orderBy('id', 'desc')->get();
+                
+            }else{
+                $request_list = Procurement::with('product')->orderBy('id', 'desc')->get();
+            }
 
             $request_list->map(function($query){
                 $check_items = ReceivedItem::where('procurement_id', $query->id)->first();
                 $query->is_received = !$check_items ? true : false;
                 return $query;
             });
-
         }
+       
         return view('it_consumables.index', [
             'main_tab' => $main_tab,
             // Employee

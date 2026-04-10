@@ -65,10 +65,30 @@
         $('#receivedModal').modal('hide');
     }
 
+    function archPro(value){
+        let url = '/destroy_procurement/' + value;
+        getData(url)
+        .then(response =>{
+            location.reload();
+        })
+
+    }
+
+    function restPro(value){
+        let url = '/restore_procurement/' + value;
+        getData(url)
+        .then(response =>{
+            location.reload();
+        })
+    }
+
     // Get Url
     function getData(url){
         return fetch(url)
         .then(res => res.json())
+    }
+    function loadProcurement(type){
+        window.location.href = `/consumables?type=${type}`;
     }
  </script>
 

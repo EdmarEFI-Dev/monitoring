@@ -1,5 +1,14 @@
 <div class="p-3">
     <table id="myTable" class="display">
+     <div>
+           <button class="btn btn-primary" onclick="loadProcurement('')">
+        Active
+    </button>
+
+    <button class="btn btn-secondary" onclick="loadProcurement('archived')">
+        Archived
+    </button>
+     </div>
         <thead>
             <tr>
                 <th>Product Name</th>
@@ -19,9 +28,25 @@
                     <td>{{ $data->unit }}</td>
                     <td>{{ number_format($data->total_price,2) }}</td>
                     <td>
-                        @if($data->is_received)
+             @if(request('type') == 'archived')
+                     @if($data->is_received)
                             <button onclick="receivedRequest('{{ $data->id }}')" class="btn btn-warning"><i class="bi bi-receipt"></i></button>
-                        @endif
+                            
+                            </button>
+                 @endif
+            <button class="btn btn-danger" data-toggle="modal" data-target="#archiveModal" onclick="restPro('{{ $data->id }}')">
+                                            <i class="bi bi-archive"></i>
+                                        </button>
+
+    @else
+        <button onclick="receivedRequest('{{ $data->id }}')" class="btn btn-warning">
+            <i class="bi bi-receipt"></i>
+        </button>
+
+        <button class="btn btn-danger" data-toggle="modal" data-target="#archiveModal" onclick="archPro('{{ $data->id }}')">
+            <i class="bi bi-archive"></i>
+        </button>
+    @endif
                     </td>
                 </tr>
             @endforeach
