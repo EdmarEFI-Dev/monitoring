@@ -7,11 +7,15 @@ use Illuminate\Support\Facades\Facade;
 
 class EmployeeFacade extends Facade
 {
-    
-    public static function getFacadeAccessor()
+
+    public static function getFacadeAccessor($type = null)
     {
-       $employee_list = Employee::get();
-        
+        $employee_list = [];
+        if ($type == 'archived') {
+            $employee_list = Employee::onlyTrashed()->get();
+        } else {
+            $employee_list = Employee::get();
+        }
         return $employee_list;
     }
 }
