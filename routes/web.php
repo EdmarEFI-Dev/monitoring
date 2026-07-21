@@ -49,7 +49,7 @@ Route::middleware('auth')->group(function () {
     Route::get('select_main_tab/{id}', [ConsumablesController::class, 'select_main_tab'])->name('select_main_tab');
     Route::get('/sanitize', [ConsumablesController::class, 'sanitize'])->name('sanitize');
 
-    // 
+    //
     Route::post('/store_storage_type', [ConsumablesController::class, 'store_storage_type'])->name('store_storage_type');
     Route::get('selected_tab/{id}', [ConsumablesController::class, 'selected_tab'])->name('selected_tab');
     // Storage Type
@@ -83,6 +83,8 @@ Route::middleware('auth')->group(function () {
     // Received Items
     Route::post('store_items', [ReceivedItemController::class, 'store'])->name('store_items');
     // Assigning
+    Route::get('destroy_procurement/{id}', [ProcurementController::class, 'destroy'])->name('destroy_procurement');
+    Route::get('restore_procurement/{id}', [ProcurementController::class, 'restore'])->name('restore_procurement');
 
     Route::get('assign_item/{id}', [ReceivedItemController::class, 'index'])->name('assign_item');
     Route::get('get_item/{id}', [ReceivedItemController::class, 'get_data'])->name('get_item');
@@ -98,8 +100,12 @@ Route::middleware('auth')->group(function () {
     // Employee
     Route::post('store_employee', [EmployeeController::class, 'store'])->name('store_employee');
     Route::get('get_emp/{id}', [EmployeeController::class, 'edit']);
+
     Route::get('/view_items/{id}', [EmployeeController::class, 'view_items']);
+    Route::get('/archived_employee/{id}', [EmployeeController::class, 'destroy']);
+    Route::get('/restore_archived_employee/{id}', [EmployeeController::class, 'restore']);
     Route::post('store_file', [EmployeeController::class, 'store_file'])->name('store_file');
+
 
     Route::post('store_user', [UserController::class, 'store'])->name('store_user');
     Route::get('user_edit/{id}', [UserController::class, 'edit']);
@@ -122,5 +128,5 @@ require __DIR__ . '/auth.php';
 
 
 
-  
+
 //   Route::get('Brands', [ConsumablesController::class,'index';])->name('');

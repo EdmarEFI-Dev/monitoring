@@ -1,5 +1,14 @@
 <div class="p-3">
     <table id="myTable" class="display">
+     <div>
+           <button class="btn btn-primary" onclick="loadProcurement('')">
+        Active
+    </button>
+
+    <button class="btn btn-secondary" onclick="loadProcurement('archived')">
+        Archived
+    </button>
+     </div>
         <thead>
             <tr>
                 <th>Product Name</th>
@@ -19,9 +28,28 @@
                     <td>{{ $data->unit }}</td>
                     <td>{{ number_format($data->total_price,2) }}</td>
                     <td>
-                        @if($data->is_received)
+             @if(request('type') == 'archived')
+                     @if($data->is_received)
                             <button onclick="receivedRequest('{{ $data->id }}')" class="btn btn-warning"><i class="bi bi-receipt"></i></button>
-                        @endif
+                            
+                            </button>
+                 @endif
+            <button class="btn btn-danger" data-toggle="modal" data-target="#archiveModal" onclick="restPro('{{ $data->id }}')">
+                                            <i class="bi bi-archive"></i>
+                                        </button>
+
+    @else
+    @if ($data->is_received)
+    <button onclick="receivedRequest('{{ $data->id }}')" class="btn btn-warning">
+            <i class="bi bi-receipt"></i>
+        </button>
+        
+    @endif
+
+        <button class="btn btn-danger" data-toggle="modal" data-target="#archiveModal" onclick="archPro('{{ $data->id }}')">
+            <i class="bi bi-archive"></i>
+        </button>
+    @endif
                     </td>
                 </tr>
             @endforeach
@@ -44,7 +72,7 @@
                     <input type="text" name="hide_id" id="hide_id" value="{{ old('hide_id', session('fetch_product.id')) }}" class="hidden">
                     <div class="form-group">
                         <label for="prod_cat_id">Product Category</label>
-                        <select name="prod_cat_id" id="prod_cat_id" class="form-select" onchange="filterProd()" value="{{ old('prod_cat_id', session('fetch_product.product_cat_id')) }}">
+                        <select name="prod_cat_id" id="prod_cat_id" class="form-select" onchange="filterProd(); return false;" value="{{ old('prod_cat_id', session('fetch_product.product_cat_id')) }}">
                             <option value="0">--Select---</option>
                             @foreach ($get_prod_cat as $data)
                                 <option value="{{ $data->id }}"
@@ -58,7 +86,7 @@
                     </div>
                     <div class="form-group">
                         <label for="brand_id">Brand</label>
-                        <select name="brand_id" id="brand_id" class="form-select" onchange="filterProd()" value="{{ old('brand_id', session('fetch_product.brand_id')) }}">
+                        <select name="brand_id" id="brand_id" class="form-select" onchange="filterProd(); return false;" value="{{ old('brand_id', session('fetch_product.brand_id')) }}">
                             <option value="0">--Select---</option>
                             @foreach ($get_brands as $data)
                                 <option value="{{ $data->id }}"
@@ -72,11 +100,11 @@
                     </div>
                     <div class="form-group">
                         <label for="product_id">Product</label>
-                        <select name="product_id" id="product_id" onchange="selectProduct()" class="form-select" value="{{ old('product_id', session('fetch_product.product_id')) }}">
+                        <select name="product_id" id="product_id" onchange="selectProduct(); return false;" class="form-select" value="{{ old('product_id', session('fetch_product.product_id')) }}">
                             <option value="0">--Select---</option>
                             @foreach ($get_products as $data)
                                 <option value="{{ $data->id }}"
-                                @if (session('fetch_product.product_id') == $data->id)
+                                @if (session('fetch_product.product_id') == $data->id )
                                     selected
                                 @endif
                                 >{{ $data->name }}</option>
@@ -90,12 +118,13 @@
                     </div>
                     <div class="form-group">
                         <label for="rq_qty">Request Qty</label>
-                        <input type="number" name="rq_qty" id="rq_qty" class="form-control" value="{{ old('rq_qty', session('fetch_product.rq_qty')) }}">
+                        <input type="number" name="rq_qty" id="rq_qty" onchange="if(this.value<0)this.value=0" class="form-control" value="{{ old('rq_qty', session('fetch_product.rq_qty')) }}">
                         <div class="error" data-error="rq_qty"></div>
                     </div>
                     <div class="form-group">
                         <label for="unit">Unit(Optional)</label>
                         <input type="text" name="unit" id="unit" class="form-control">
+                        <label class="small text-muted">Example: pc, pcs, meter, box, set</label>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -128,7 +157,7 @@
                     </div>
                     <div class="form-group">
                         <label for="total_price">Total Price</label>
-                        <input type="number" name="total_price" id="total_price" class="form-control">
+                        <input type="number"  name="total_price" id="total_price" onchange="if(this.value<0)this.value=0" class="form-control">
                         <div class="error" data-error="total_price"></div>
                     </div>
                 </div>

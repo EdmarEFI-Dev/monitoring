@@ -30,7 +30,8 @@
         const brand =  document.getElementById('brand_id').value;
         
         if(cat !='0', brand!='0'){
-             window.location.href="filter_dt_cat/" + cat +'/'+brand;
+            window.location.href="filter_dt_cat/" + cat +'/'+brand;
+             
         }
 
     }
@@ -55,7 +56,7 @@
         );
         products.forEach(item =>{
             if(item.id == value){
-                document.getElementById('display_prod').value = item.product_name;
+                document.getElementById('display_prod').value = item.product.name;
             }
         })
         $('#receivedModal').modal('show');
@@ -64,10 +65,30 @@
         $('#receivedModal').modal('hide');
     }
 
+    function archPro(value){
+        let url = '/destroy_procurement/' + value;
+        getData(url)
+        .then(response =>{
+            location.reload();
+        })
+
+    }
+
+    function restPro(value){
+        let url = '/restore_procurement/' + value;
+        getData(url)
+        .then(response =>{
+            location.reload();
+        })
+    }
+
     // Get Url
     function getData(url){
         return fetch(url)
         .then(res => res.json())
+    }
+    function loadProcurement(type){
+        window.location.href = `/consumables?type=${type}`;
     }
  </script>
 

@@ -35,6 +35,10 @@ class ProcurementRequest extends FormRequest
             "rq_qty"=> [
                 "required"
             ],
+            // "unit" => [
+            //     "nullable",
+            //     "in:pcs,pc,meter,box,set"
+
         ];
     }
     public function messages(): array
